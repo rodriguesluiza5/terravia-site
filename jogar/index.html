@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f2a20">
 <title>TERRAVIA: LIFEWAYS</title>
 <link rel="icon" href="marca/simbolo.svg">
-<link rel="stylesheet" href="estilo.css?v=d1a8a8c4d3">
+<link rel="stylesheet" href="estilo.css?v=d7a202ea91">
 </head>
 <body>
 <canvas id="tela" aria-label="Mundo do jogo em 3D"></canvas>
@@ -17,14 +17,15 @@
   <img src="marca/logo-horizontal.svg" alt="TERRAVIA: LIFEWAYS">
   <h1>Cada vida, um caminho</h1>
   <p id="carga"><span id="passo">Abrindo</span><span id="barra"><i></i></span></p>
-  <div id="volta"><button id="continua" class="forte"></button><button id="novo">Começar outra vida</button><p class="dica">Começar outra vida apaga o progresso desta.</p></div>
-  <div id="escolha">
-    <p>Quem você vai ser?</p>
-    <div class="quem"><button id="antes" aria-label="Pessoa anterior">‹</button><strong id="nome" aria-live="polite"></strong><button id="depois" aria-label="Próxima pessoa">›</button></div>
-    <button id="entrar" class="forte">Começar a vida</button>
-    <p class="dica pc">WASD ou setas para andar, Shift para correr, E para usar, arraste o mouse para olhar.</p>
-    <p class="dica cel">Dedo na esquerda para andar, mais longe para correr. Dedo na direita para olhar. Toque no botão amarelo para usar.</p>
-  </div>
+  <div id="volta"><button id="continua" class="forte"></button><button id="novo">Começar outra vida</button><button id="configinicio">Configurações</button><p class="dica">Começar outra vida apaga o progresso desta.</p></div>
+</section>
+<section id="cria" aria-label="Criação do personagem" hidden>
+  <div class="linha"><h2>Quem você vai ser?</h2><button id="configcria">Configurações</button><button id="fechacria" aria-label="Fechar sem mudar" hidden>×</button></div>
+  <label class="campo"><span>Nome</span><input id="nome" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button id="sorteia" type="button">Sortear</button></label>
+  <div id="abascria" class="abas" role="group" aria-label="O que mudar"><button data-a="rosto">Rosto</button><button data-a="corpo">Corpo</button><button data-a="roupa">Roupa</button></div>
+  <div id="opcoes"></div>
+  <button id="entrar" class="forte">Começar a vida</button>
+  <p class="dica pc"></p><p class="dica cel">Arraste a pessoa para girar.</p>
 </section>
 <section id="vida" aria-label="Sua vida"><p><strong id="hora"></strong> <span id="dia"></span> <span id="grana"></span></p><div id="barras"></div></section>
 <div id="tarefa" hidden></div><section id="objetivo" aria-live="polite" hidden><p><i></i><b></b></p><small></small><button id="pula">Dispensar guia</button></section><div id="marca" hidden></div>
@@ -33,18 +34,20 @@
 <div id="legenda" hidden></div>
 <section id="jogo" aria-label="Partida" hidden><div id="placar"></div><button id="sai">Sair</button><div id="lance" role="status" hidden></div><div id="gas"><span>Fôlego</span><i><b id="folego"></b></i></div><div id="pes"><button id="passa"><kbd>Q</kbd><span>Passar</span></button><button id="chuta"><kbd>E</kbd><span>Chutar</span></button></div></section>
 <div id="cortina" aria-hidden="true"></div>
-<header id="topo"><button id="vista">Ver por fora</button><button id="celular">Celular</button><button id="abre">Ajustes</button></header>
+<header id="topo"><button id="vista">Ver por fora</button><button id="celular">Celular</button><button id="abre">Configurações</button></header>
 <section id="painel" hidden>
-  <div class="linha"><h2>Ajustes</h2><button id="fecha" aria-label="Fechar">×</button></div>
-  <div class="dupla"><button id="som"></button><button id="comojogar">Como jogar</button></div>
-  <h3>Qualidade da imagem</h3>
-  <div id="niveis" role="group" aria-label="Qualidade"></div>
+  <div class="linha"><h2>Configurações</h2><button id="fecha" aria-label="Fechar">×</button></div>
+  <div class="abas" role="group" aria-label="Partes das configurações"><button data-a="camera">Câmera</button><button data-a="graficos">Gráficos</button><button data-a="controles">Controles</button><button data-a="som">Som</button></div>
+  <div class="aba" data-aba="camera"><label class="faixa"><span>Velocidade do olhar</span><output></output><input type="range" data-k="olhar"></label><label class="faixa"><span>Distância da câmera</span><output></output><input type="range" data-k="longe"></label><label class="faixa"><span>Campo de visão</span><output></output><input type="range" data-k="campo"></label><button class="chave" role="switch" data-liga="inverte"><span>Inverter para cima e para baixo<small>Arrastar para cima olha para baixo</small></span><i></i></button></div>
+  <div class="aba" data-aba="graficos"><h3>Qualidade da imagem</h3><div id="niveis" role="group" aria-label="Qualidade"></div><label class="faixa"><span>Brilho</span><output></output><input type="range" data-k="brilho"></label><button class="chave" role="switch" data-liga="sombras"><span>Sombras<small>Desligue se o jogo travar</small></span><i></i></button><button class="chave" role="switch" data-liga="auto"><span>Nitidez automática<small>Reduz a nitidez quando o aparelho cansa</small></span><i></i></button><button class="chave" role="switch" data-liga="calmo"><span>Economizar bateria<small>Limita a 30 quadros por segundo</small></span><i></i></button>
   <p>Agora: <b id="fps">–</b> quadros por segundo. A medição passeia sozinha pela rua nas três qualidades e leva cerca de 25 segundos.</p>
   <div id="resultado"></div>
   <button id="mede" class="forte">Medir fluidez</button>
-  <button id="copia" hidden>Copiar resultado</button>
+  <button id="copia" hidden>Copiar resultado</button></div>
+  <div class="aba" data-aba="controles"><button id="comojogar">Como jogar</button><button class="chave" role="switch" data-liga="canhoto"><span>Andar com a mão direita<small>No celular, troca o lado do controle na tela</small></span><i></i></button><h3>Teclas</h3><p>Toque em uma tecla para trocar.</p><div id="teclas"></div><p id="avisotecla" role="status"></p><button id="fabrica">Voltar às teclas originais</button></div>
+  <div class="aba" data-aba="som"><button id="som"></button><label class="faixa"><span>Volume</span><output></output><input type="range" data-k="volume"></label></div>
 </section>
 <div id="medindo" hidden>Medindo a qualidade <b></b>. Não mexa na tela.</div>
-<script src="jogo.js?v=0ad4a6bcd6"></script>
+<script src="jogo.js?v=687dc8e93c"></script>
 </body>
 </html>

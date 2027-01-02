@@ -1,0 +1,5 @@
+TERRAVIA: LIFEWAYS, rua nova. Materiais de terceiros usados aqui:
+- Texturas, céu e árvore: Poly Haven (polyhaven.com), licença CC0.
+- Corpos e roupas dos moradores e das crianças: Microsoft Rocketbox, licença MIT (texto em pessoas/LICENCA.txt).
+- Motor 3D: Babylon.js (babylonjs.com), licença Apache 2.0.
+- Móveis e objetos da casa: Poly Haven (polyhaven.com), licença CC0.
