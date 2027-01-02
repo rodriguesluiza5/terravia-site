@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2a20">
+<title>TERRAVIA: LIFEWAYS | Um dia na minha rua</title>
+<link rel="icon" href="marca/simbolo.svg">
+<link rel="stylesheet" href="estilo.css?v=6d084b4c48">
+</head>
+<body>
+<canvas id="tela" aria-label="Mundo do jogo em 3D"></canvas>
+<div id="balao" hidden></div>
+<div id="pad"><i></i></div>
+<section id="inicio">
+  <img src="marca/logo-horizontal.svg" alt="TERRAVIA: LIFEWAYS">
+  <h1>Um dia na minha rua</h1>
+  <p id="carga"><span id="passo">Abrindo</span><span id="barra"><i></i></span></p>
+  <div id="volta"><button id="continua" class="forte"></button><button id="novo">Começar outra vida</button><p class="dica">Começar outra vida apaga o progresso desta.</p></div>
+  <div id="escolha">
+    <p>Quem você vai ser?</p>
+    <div class="quem"><button id="antes" aria-label="Pessoa anterior">‹</button><strong id="nome" aria-live="polite"></strong><button id="depois" aria-label="Próxima pessoa">›</button></div>
+    <button id="entrar" class="forte">Começar a vida</button>
+    <p class="dica pc">WASD ou setas para andar, Shift para correr, E para usar, arraste o mouse para olhar.</p>
+    <p class="dica cel">Dedo na esquerda para andar, mais longe para correr. Dedo na direita para olhar. Toque no botão amarelo para usar.</p>
+  </div>
+</section>
+<section id="vida" aria-label="Sua vida"><p><strong id="hora"></strong> <span id="dia"></span> <span id="grana"></span></p><div id="barras"></div></section>
+<div id="tarefa" hidden></div><div id="marca" hidden></div>
+<div id="baixo"><div id="recado" role="status" hidden></div><button id="acao" hidden><kbd>E</kbd><span></span></button></div>
+<section id="lista" hidden><div class="linha"><h2></h2><button id="fechaLista" aria-label="Fechar">×</button></div><div id="itens"></div></section>
+<div id="legenda" hidden></div>
+<section id="jogo" aria-label="Partida" hidden><div id="placar"></div><button id="sai">Sair</button><div id="lance" role="status" hidden></div><div id="gas"><span>Fôlego</span><i><b id="folego"></b></i></div><div id="pes"><button id="passa"><kbd>Q</kbd><span>Passar</span></button><button id="chuta"><kbd>E</kbd><span>Chutar</span></button></div></section>
+<div id="cortina" aria-hidden="true"></div>
+<header id="topo"><button id="vista">Ver por fora</button><button id="celular">Celular</button><button id="abre"><b id="fps">–</b> quadros/s</button></header>
+<section id="painel" hidden>
+  <div class="linha"><h2>Fluidez</h2><button id="fecha" aria-label="Fechar">×</button></div>
+  <div id="niveis" role="group" aria-label="Qualidade"></div>
+  <p>A medição passeia sozinha pela rua nas três qualidades e leva cerca de 25 segundos.</p>
+  <div id="resultado"></div>
+  <button id="mede" class="forte">Medir fluidez</button>
+  <button id="copia" hidden>Copiar resultado</button>
+</section>
+<div id="medindo" hidden>Medindo a qualidade <b></b>. Não mexa na tela.</div>
+<script src="jogo.js?v=0daf410244"></script>
+</body>
+</html>
