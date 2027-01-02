@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TERRAVIA: LIFEWAYS</title>
+<meta name="claude:search" content="Jogo de mundo aberto em 3D no navegador, em português. A pessoa anda por um bairro com trânsito, pedestres, dia e noite, entra em casas e lojas, vê o personagem em terceira pessoa e dirige um carro. Fundo verde-escuro com o logo TERRAVIA. Simulador de vida, open world, driving game.">
+<meta name="description" content="Simulação de vida e sociedade em mundo aberto 3D.">
+<meta name="theme-color" content="#0F2A20">
+<link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="jogo">
+  <div id="rua" class="cena"></div>
+  <div id="sala" class="cena" hidden></div>
+  <div id="hud" hidden>
+    <div class="topo">
+      <img src="marca/simbolo-sem-fundo.svg" alt="TERRAVIA" width="40" height="40">
+      <div><strong id="hora">09:00</strong><span id="quem"></span><span id="onde">Na rua</span></div>
+    </div>
+    <div class="canto">
+      <canvas id="mini" aria-hidden="true"></canvas>
+      <p id="guia" hidden></p>
+    </div>
+    <div class="painel" id="velocidade" hidden><strong id="kmh">0</strong> km/h</div>
+    <div id="painel" role="group" aria-label="Painel do carro" hidden></div>
+    <div class="painel" id="quadros" hidden></div>
+    <p id="aviso" role="status"></p>
+    <button id="acao" type="button" hidden></button>
+    <button id="freio" type="button" hidden>Freio</button>
+    <nav class="botoes" aria-label="Menu do jogo">
+      <button type="button" id="b-mapa"><kbd>M</kbd> Mapa</button>
+      <button type="button" id="b-pessoa"><kbd>P</kbd> Personagem</button>
+      <button type="button" id="b-camera"><kbd>C</kbd> Câmera</button>
+      <button type="button" id="b-visual"><kbd>G</kbd> Visual</button>
+      <button type="button" id="b-hora">+1 hora</button>
+      <button type="button" id="b-ajuda"><kbd>H</kbd> Ajuda</button>
+    </nav>
+  </div>
+</main>
+
+<div id="abre">
+  <div class="capa">
+    <img src="marca/logo-horizontal.svg" alt="TERRAVIA: LIFEWAYS">
+    <p>One World. Countless Lives.</p>
+    <div class="barra"><i id="barra"></i></div>
+    <button type="button" id="entrar" disabled>Carregando a cidade…</button>
+    <button type="button" id="rever">Ver o trailer</button>
+  </div>
+  <div id="trailer" role="group" aria-label="Trailer do TERRAVIA" hidden>
+    <video id="filme" src="ativos/trailer.mp4" poster="ativos/trailer.jpg" preload="auto" playsinline aria-label="Cenas do jogo: a rua vista do alto, um personagem andando e um carro no fim da tarde"></video>
+    <img class="selo" src="marca/simbolo-sem-fundo.svg" alt="">
+    <p style="--de:2.3s;--dura:2.1s">Uma cidade inteira para viver</p>
+    <p style="--de:4.8s;--dura:3.3s">Crie o seu personagem</p>
+    <p style="--de:8.8s;--dura:3s">Escolha o seu caminho</p>
+    <div class="cartela inicio"><img src="marca/logo-horizontal.svg" alt=""></div>
+    <div class="cartela final"><img src="marca/logo-horizontal.svg" alt="TERRAVIA: LIFEWAYS"><span>One World. Countless Lives.</span></div>
+    <div class="controles"><button type="button" id="t-som">Ligar o som</button><button type="button" id="t-pula">Pular</button></div>
+  </div>
+</div>
+
+<form id="criador" aria-labelledby="c-titulo" autocomplete="off" hidden>
+  <h2 id="c-titulo">Crie o seu personagem</h2>
+  <label class="nome">Nome <input id="c-nome" type="text" spellcheck="false" placeholder="Como o personagem se chama?" aria-describedby="c-falta"></label>
+  <p id="c-falta" role="alert"></p>
+  <div id="c-abas" role="group" aria-label="Partes do personagem"></div>
+  <div id="c-opcoes">
+    <div id="c-corpo">
+      <fieldset><legend>Corpo</legend><div id="c-corpos"></div></fieldset>
+      <fieldset><legend>Porte</legend><div id="c-portes"></div></fieldset>
+      <fieldset><legend>Altura</legend><div id="c-alturas"></div></fieldset>
+      <p class="dica-giro">Arraste o personagem para girar.</p>
+    </div>
+    <div id="c-rosto" hidden>
+      <fieldset><legend>Tom de pele</legend><div id="c-peles"></div></fieldset>
+      <fieldset><legend>Rosto e cabelo</legend><div id="c-rostos" class="grade"></div></fieldset>
+      <fieldset><legend>Óculos</legend><div id="c-oculos"></div></fieldset>
+    </div>
+    <div id="c-roupa" hidden>
+      <fieldset><legend>Roupa</legend><div id="c-roupas" class="grade"></div></fieldset>
+      <fieldset><legend>Cor da parte de cima</legend><div id="c-camisas"></div></fieldset>
+      <fieldset><legend>Cor da parte de baixo</legend><div id="c-calcas"></div></fieldset>
+    </div>
+  </div>
+  <div class="fim"><button type="button" id="c-sorteia">Sortear</button><button type="button" id="c-cancela">Cancelar</button><button type="submit" id="c-pronto">Entrar na cidade</button></div>
+</form>
+
+<dialog id="d-mapa" aria-labelledby="t-mapa">
+  <header><h2 id="t-mapa">Mapa</h2><span class="dica">Toque em um lugar para marcar o caminho. Use a roda do mouse para ver as lojas.</span><button type="button" data-fecha>Fechar</button></header>
+  <div class="mapa"><canvas id="mapa"></canvas></div>
+  <div class="ir"><label>Marcar caminho até <select id="destino"></select></label><button type="button" id="marca">Marcar</button><button type="button" id="desmarca">Tirar</button></div>
+</dialog>
+
+<dialog id="d-visual" aria-labelledby="t-visual">
+  <header><h2 id="t-visual">Visual</h2><button type="button" data-fecha>Fechar</button></header>
+  <p>O visual realista vale para a cidade toda. No celular, use a qualidade Celular; as outras pedem um computador. Se a imagem ficar lenta, o jogo reduz a nitidez sozinho.</p>
+  <fieldset><legend>Qualidade</legend><div id="niveis"></div></fieldset>
+  <fieldset><legend>Tempo</legend><div id="tempos"></div></fieldset>
+  <fieldset><legend>Quadros por segundo</legend><div><button type="button" id="b-quadros" aria-pressed="false">Mostrar na tela</button><button type="button" id="b-mede">Medir as qualidades</button></div></fieldset>
+  <p id="medida" role="status"></p>
+</dialog>
+
+<dialog id="d-ajuda" aria-labelledby="t-ajuda">
+  <header><h2 id="t-ajuda">Como jogar</h2><button type="button" data-fecha>Fechar</button></header>
+  <dl>
+    <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Andar. No carro, acelerar, dar ré e virar.</dd></div>
+    <div><dt><kbd>Shift</kbd></dt><dd>Correr.</dd></div>
+    <div><dt>Mouse</dt><dd>Segure e arraste para olhar em volta.</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>Entrar nos lugares, entrar no carro e sair dele.</dd></div>
+    <div><dt><kbd>Espaço</kbd></dt><dd>Frear.</dd></div>
+    <div><dt><kbd>C</kbd></dt><dd>Trocar entre ver o personagem e ver pelos olhos dele. No carro, ver de dentro ou de fora.</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Escolher a qualidade do visual, ligar a chuva e medir os quadros por segundo.</dd></div>
+    <div><dt>Painel</dt><dd>Clique nos botões do carro ou use as teclas: N motor, L farol, Z e X setas, V pisca-alerta, B buzina, R rádio.</dd></div>
+  </dl>
+  <p>No celular, use o controle redondo para andar e dirigir. Seu carro é o amarelo, estacionado perto de casa.</p>
+  <p class="credito">Carro esportivo: CarConcept, de Eric Chadwick, © Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modificado. Texturas, céus e árvores: Poly Haven. Pessoas: Microsoft Rocketbox, licença MIT, adaptadas.</p>
+  <button type="button" id="b-casa">Voltar para casa</button>
+</dialog>
+<script src="abertura.js"></script>
+</body>
+</html>
