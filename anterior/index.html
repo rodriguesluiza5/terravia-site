@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TERRAVIA: LIFEWAYS</title>
+<meta name="claude:search" content="Página de apresentação do TERRAVIA: LIFEWAYS, jogo de simulação de vida em mundo aberto 3D. Abre com um vídeo gravado no jogo, compara a rua de dia e à noite com um controle deslizante, mostra personagem, direção e comércio em imagens grandes e deixa a pessoa montar uma vida com quatro escolhas. Landing page, site do jogo, game website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jogo de simulação de vida em mundo aberto 3D. Estude, trabalhe, empreenda, viaje e acompanhe suas escolhas ao longo das gerações.">
+<meta name="theme-color" content="#0b1a1c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://terravia.app.br/">
+<meta property="og:title" content="TERRAVIA: LIFEWAYS">
+<meta property="og:description" content="Um jogo de simulação de vida em mundo aberto 3D. Em desenvolvimento.">
+<meta property="og:image" content="https://terravia.app.br/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/simbolo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Jost:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--mata:#0c3a2d;--noite:#071a16;--claro:#f4f8ec;--broto:#8edb5b;--sol:#ffc53d;--l:max(18px,4.5vw,calc((100vw - 1760px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--claro);color:var(--mata);font:18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.grande{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:600;line-height:1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(40px,6.2vw,112px)}
+p{margin:0;max-width:54ch}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.band{padding:clamp(72px,8vw,150px) var(--l)}
+.lead{margin-top:22px;font-size:clamp(18px,1.45vw,24px)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 34px;border-radius:30px;background:var(--sol);color:#0a2019;font:600 19px/1 Figtree,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.bt.b{background:#ffffff2b;color:#fff;backdrop-filter:blur(10px)}
+.bt.p{min-height:46px;padding:0 22px;font-size:16px}
+.bt:hover{filter:brightness(1.08)}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;height:72px;margin-bottom:-72px;padding:0 var(--l);color:#fff;background:linear-gradient(#071a16e6,#071a1600)}
+header.cheio{background:var(--noite)}
+header img{width:clamp(150px,14vw,220px);height:auto}
+nav{display:flex;margin-left:auto}
+nav a{padding:12px 14px;font-weight:600;font-size:16px;text-decoration:none;text-shadow:0 1px 8px #000a}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.topo,.fim{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;color:#fff;background:var(--noite)}
+.topo video,.fim>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.topo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 45%,#071a16d9)}
+.topo .texto{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 60px;padding:120px var(--l) clamp(36px,5vh,64px)}
+h1{font-size:clamp(50px,8.6vw,168px);line-height:.9;text-shadow:0 2px 30px #0006}
+.topo .lead{font-size:clamp(18px,1.5vw,25px);text-shadow:0 1px 10px #000b}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+#pausa{position:absolute;right:var(--l);top:88px}
+
+.abre{display:grid;grid-template-columns:1.5fr 1fr;gap:28px 6vw;align-items:end}
+.fotos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.2vw,22px);margin-top:clamp(40px,5vw,84px)}
+figure{margin:0;position:relative;overflow:hidden;border-radius:18px;background:var(--mata);color:#fff;grid-column:span 5;height:clamp(300px,36vw,680px)}
+figure.g{grid-column:span 7}
+figure img{width:100%;height:100%;object-fit:cover;transition:scale .6s}
+figure:hover img{scale:1.03}
+figcaption{position:absolute;inset:auto 0 0;padding:90px clamp(18px,2vw,34px) clamp(18px,1.8vw,30px);background:linear-gradient(transparent,#071a16d9);font-size:clamp(17px,1.25vw,21px);line-height:1.4}
+figcaption b{display:block;font:600 clamp(28px,2.7vw,50px)/1.05 Jost,Futura,sans-serif;letter-spacing:-.015em;margin-bottom:6px}
+
+.tempo{background:var(--noite);color:#fff}
+.tempo .abre{padding:clamp(64px,7vw,120px) var(--l) clamp(36px,4vw,60px)}
+.compara{position:relative;overflow:hidden;height:min(56.25vw,92svh);min-height:440px;--x:50%}
+.compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compara img+img{clip-path:inset(0 0 0 var(--x))}
+.compara i{position:absolute;inset:0 auto 0 var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.compara i::after{content:"";position:absolute;top:50%;left:50%;width:64px;height:64px;translate:-50% -50%;border-radius:50%;background:var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='%230a2019' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 18l-9 9 9 9M34 18l9 9-9 9'/%3E%3C/svg%3E");box-shadow:0 4px 20px #0008}
+.compara input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compara:has(:focus-visible){outline:3px solid var(--sol);outline-offset:-3px}
+.compara span{position:absolute;bottom:24px;left:var(--l);padding:7px 18px;border-radius:10px;background:#071a16c9;font-weight:600;pointer-events:none}
+.compara span+span{left:auto;right:var(--l)}
+
+.vidas{background:var(--broto);display:grid;grid-template-columns:1fr 1fr;gap:48px 6vw}
+.escolhas{display:grid;gap:26px;margin-top:40px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0 0 10px;font:600 23px/1.2 Jost,Futura,sans-serif}
+label{position:relative;display:flex;align-items:center;min-height:50px;padding:6px 22px;border-radius:25px;background:#ffffff80;cursor:pointer;font-weight:600;font-size:17px;line-height:1.2}
+label:hover{background:#fff}
+label input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label:has(:checked){background:var(--mata);color:#fff}
+label:has(:focus-visible){outline:3px solid var(--mata);outline-offset:3px}
+.historia{background:var(--mata);color:#fff;border-radius:24px;padding:clamp(28px,4vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.historia ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,2vw,34px)}
+.historia li{font:500 clamp(24px,2.5vw,46px)/1.18 Jost,Futura,sans-serif;letter-spacing:-.01em}
+.historia li+li{padding-top:clamp(20px,2vw,34px);border-top:1px solid #ffffff38}
+.conta{color:#cfe6d5}
+
+.fases{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(30px,4vw,80px);margin-top:clamp(40px,4vw,70px)}
+.fases h3{font-size:clamp(28px,2.2vw,40px);padding-bottom:18px;border-bottom:5px solid #b9cdb4}
+.fases>div:first-child h3{border-color:#2fc777}
+.fases ul{margin:0;padding:0;list-style:none}
+.fases li{padding:15px 0;border-bottom:1px solid #cfdcc8}
+
+.fim>img{object-position:50% 60%}
+.fim::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#071a1659,#071a16b8 60%,#071a16)}
+.fim .band{display:grid;grid-template-columns:1.2fr 1fr;gap:48px 6vw;align-items:end;padding-bottom:clamp(48px,5vw,90px)}
+.fim .bt{margin-top:34px;min-height:72px;padding:0 48px;border-radius:36px;font-size:23px}
+dl{margin:0;display:grid;gap:14px}
+dl div{display:grid;grid-template-columns:182px 1fr;gap:18px;align-items:center}
+dt{display:flex;gap:6px}
+kbd{display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:9px;background:#fff;color:#0a2019;font:600 17px/1 Figtree,system-ui,sans-serif;box-shadow:0 3px 0 #9db3a6}
+dd{margin:0}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;padding:34px var(--l);background:var(--noite);color:#c4d6cb}
+footer img{width:200px;height:auto}
+footer small{font-size:14px;max-width:80ch}
+
+@media(max-width:960px){.topo .texto,.abre,.vidas,.fim .band{grid-template-columns:minmax(0,1fr)}.fases{grid-template-columns:minmax(0,1fr)}figure,figure.g{grid-column:1/-1;height:clamp(340px,62vw,560px)}}
+@media(max-width:640px){nav a.x{display:none}#pausa{top:80px}.topo::after{background:linear-gradient(transparent 25%,#071a16e6 75%)}.compara{height:72svh}.fila .bt{flex:1 1 auto}dl div{grid-template-columns:136px 1fr}dl div:first-child dt{gap:3px}dl div:first-child kbd{min-width:29px;padding:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}figure img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <a href="#inicio"><img src="img/logo-horizontal.svg" width="240" height="45" alt="TERRAVIA: LIFEWAYS"></a>
+ <nav aria-label="Seções"><a class="x" href="#mundo">O mundo</a><a class="x" href="#vidas">Sua vida</a><a class="x" href="#andamento">Andamento</a></nav>
+ <a class="bt p" data-jogar href="jogar/">Jogar agora</a>
+</header>
+<main>
+<section class="topo" id="inicio">
+ <video id="filme" poster="img/rua.jpg" autoplay muted loop playsinline aria-label="Cenas do jogo: a cidade vista do alto, o carro amarelo na avenida, a igreja, a personagem andando à noite e a rua com chuva">
+  <source src="img/terravia-pequeno.mp4" type="video/mp4" media="(max-width:800px)"><source src="img/terravia.mp4" type="video/mp4">
+ </video>
+ <button class="bt b p" id="pausa" type="button">Pausar vídeo</button>
+ <div class="texto">
+  <div><h1 lang="en">One World.<br>Countless Lives.</h1><p class="lead">Simulação de vida em mundo aberto 3D, em uma cidade brasileira. Jogue de graça, direto no navegador.</p></div>
+  <div class="fila"><a class="bt" data-jogar href="jogar/">Jogar agora</a><a class="bt b" href="#mundo">Ver o mundo</a></div>
+ </div>
+</section>
+
+<section class="band" id="mundo">
+ <div class="abre"><h2>Uma cidade inteira para viver</h2><p class="lead">Casas de telha, ipês floridos, fios nos postes, trânsito e gente na calçada. Tudo o que aparece aqui foi gravado dentro do jogo.</p></div>
+ <div class="fotos">
+  <figure class="g"><img src="img/cidade.jpg" width="1920" height="1080" loading="lazy" alt="Esquina com igreja, hospital, prédios e ipês floridos"><figcaption><b>Explore</b>Igreja, hospital, estádio, comércio e universidade no mesmo mapa.</figcaption></figure>
+  <figure><img src="img/personagem.jpg" width="1920" height="1080" loading="lazy" style="object-position:56% 50%" alt="Personagem de camisa amarela andando pela calçada"><figcaption><b>Seja quem quiser</b>Escolha o corpo, o rosto e a roupa.</figcaption></figure>
+  <figure><img src="img/passeio.jpg" width="1920" height="1080" loading="lazy" style="object-position:40% 50%" alt="Personagem andando à noite em frente a lojas iluminadas"><figcaption><b>Entre</b>Portas abertas em casa, lojas, bancos, hospital e shopping.</figcaption></figure>
+  <figure class="g"><img src="img/carro.jpg" width="1920" height="1080" loading="lazy" style="object-position:60% 60%" alt="Carro amarelo de frente, em movimento na avenida"><figcaption><b>Dirija</b>Volante, painel, setas e rádio, no meio do trânsito da cidade.</figcaption></figure>
+ </div>
+</section>
+
+<section class="tempo">
+ <div class="abre"><h2>O dia vira noite. O sol vira chuva.</h2><p class="lead">Arraste para ver a mesma rua mudar.</p></div>
+ <div class="compara" id="compara">
+  <img src="img/dia.jpg" width="1920" height="1080" loading="lazy" alt="Rua residencial de dia, com casas, postes e ipês floridos">
+  <img src="img/chuva.jpg" width="1920" height="1080" loading="lazy" alt="A mesma rua à noite, com postes acesos e reflexos no asfalto molhado">
+  <i></i><span>Dia</span><span>Noite de chuva</span>
+  <input type="range" id="corte" min="0" max="100" value="50" aria-label="Comparar a rua de dia e à noite">
+ </div>
+</section>
+
+<section class="band vidas" id="vidas">
+ <div><h2>Monte uma vida</h2><p class="lead">Não existe carreira obrigatória nem destino predeterminado. É um exemplo do que o jogo quer ser: mude uma escolha e a história muda.</p><form class="escolhas" id="escolhas"></form></div>
+ <div class="historia"><ol id="vida" aria-live="polite"><li>Aos 18 anos você entra na faculdade.</li><li>Aos 30, abre o próprio negócio.</li><li>Aos 50, compra a casa em que cresceu.</li><li>Um dia, sua filha herda tudo e decide o que manter.</li></ol><p class="conta">Com estas quatro escolhas já são 81 vidas diferentes.</p></div>
+</section>
+
+<section class="band" id="andamento">
+ <div class="abre"><h2>O jogo ainda está crescendo</h2><p class="lead">TERRAVIA está em desenvolvimento e já pode ser jogado. Ainda não há data para a versão completa.</p></div>
+ <div class="fases">
+  <div><h3>Já funciona</h3><ul><li>Andar pela cidade inteira, com trânsito e pedestres, de dia e de noite</li><li>Criar o seu personagem: nome, corpo, rosto e roupa</li><li>Dirigir, com volante, painel e rádio</li><li>Entrar em casa, lojas, bancos, hospital, shopping e universidade</li><li>Jogar no computador e no celular</li></ul></div>
+  <div><h3>Em construção</h3><ul><li>Interiores com o visual realista</li><li>Logotipos desenhados nas fachadas</li><li>Carros antigos mais detalhados</li></ul></div>
+  <div><h3>Mais adiante</h3><ul><li>Trabalho, dinheiro e compras</li><li>Fome, sono e higiene</li><li>Mais cidades para visitar</li><li>Heranças e novas gerações</li></ul></div>
+ </div>
+</section>
+
+<section class="fim" id="jogar">
+ <img src="img/lojas.jpg" width="1920" height="1080" loading="lazy" alt="">
+ <div class="band">
+  <div><h2>A sua história começa na rua de casa</h2><a class="bt" data-jogar href="jogar/">Jogar agora</a></div>
+  <dl>
+   <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Andar e dirigir</dd></div>
+   <div><dt><kbd>E</kbd></dt><dd>Entrar nos lugares e no carro</dd></div>
+   <div><dt><kbd>Shift</kbd></dt><dd>Correr</dd></div>
+   <div><dt><kbd>C</kbd></dt><dd>Trocar a câmera</dd></div>
+   <div><dt><kbd>P</kbd></dt><dd>Mudar o personagem</dd></div>
+   <div><dt>No celular</dt><dd>Use o controle redondo na tela</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+<footer>
+ <img src="img/logo-horizontal.svg" width="220" height="41" alt="TERRAVIA: LIFEWAYS">
+ <small>Carro esportivo no jogo: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">CarConcept</a>, de Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, licença <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, com alterações.</small>
+</footer>
+
+<script>
+{
+const passos=[
+ ['Aos 18 anos',[['Estudar','Aos 18 anos você entra na faculdade.'],['Trabalhar','Aos 18 anos você consegue o primeiro emprego, no mercado do bairro.'],['Jogar bola','Aos 18 anos você passa no teste do time do bairro.']]],
+ ['Aos 30',[['Empreender','Aos 30, abre o próprio negócio.'],['Viajar','Aos 30, larga tudo e vai conhecer outras cidades.'],['Formar família','Aos 30, se casa e tem uma filha.']]],
+ ['Aos 50',[['Investir','Aos 50, compra a casa em que cresceu.'],['Mudar de profissão','Aos 50, começa do zero em outra profissão.'],['Cuidar do bairro','Aos 50, vira uma liderança do bairro.']]],
+ ['Próxima geração',[['Deixar herança','Um dia, sua filha herda tudo e decide o que manter.'],['Passar o ofício','Um dia, sua filha segue a sua profissão, do jeito dela.'],['Dar liberdade','Um dia, sua filha parte para outra cidade e a história recomeça.']]]
+];
+const f=document.getElementById('escolhas'),v=document.getElementById('vida');
+f.innerHTML=passos.map(([t,o],i)=>`<fieldset><legend>${t}</legend>${o.map(([n],j)=>`<label><input type="radio" id="p${i}-${j}" name="p${i}" value="${j}"${j?'':' checked'}>${n}</label>`).join('')}</fieldset>`).join('');
+f.addEventListener('change',()=>{passos.forEach((p,i)=>{v.children[i].textContent=p[1][f.elements['p'+i].value][1]})});
+const c=document.getElementById('compara'),r=document.getElementById('corte'),poe=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',poe);poe();
+const m=document.getElementById('filme'),b=document.getElementById('pausa'),diz=()=>{b.textContent=m.paused?'Tocar vídeo':'Pausar vídeo'};
+b.addEventListener('click',()=>{m.paused?m.play().catch(()=>{}):m.pause()});for(const e of['play','pause'])m.addEventListener(e,diz);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){m.autoplay=false;m.pause()}diz();
+if(!/^(www\.)?terravia\.app\.br$|^localhost$|^127\./.test(location.hostname))for(const a of document.querySelectorAll('[data-jogar]')){a.href='https://terravia.app.br/jogar/';a.target='_blank'}
+const h=document.querySelector('header'),rola=()=>h.classList.toggle('cheio',scrollY>innerHeight-90);addEventListener('scroll',rola,{passive:true});rola();
+f.addEventListener('submit',e=>e.preventDefault());
+}
+</script>
+</body>
+</html>
