@@ -1,0 +1,3 @@
+Movimentos capturados da biblioteca Microsoft Rocketbox, licença MIT.
+https://github.com/microsoft/Microsoft-Rocketbox
+Convertidos para o jogo por ferramentas/movimentos.mjs.

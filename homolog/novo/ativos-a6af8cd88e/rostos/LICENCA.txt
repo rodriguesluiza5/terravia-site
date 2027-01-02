@@ -1,0 +1,3 @@
+Formas faciais da biblioteca Microsoft Rocketbox, licença MIT.
+https://github.com/microsoft/Microsoft-Rocketbox
+Convertidas para o jogo por ferramentas/rostos.mjs.

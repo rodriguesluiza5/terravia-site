@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f2a20">
 <title>TERRAVIA: LIFEWAYS</title>
 <link rel="icon" href="marca/simbolo.svg">
-<link rel="stylesheet" href="estilo.css?v=d7a202ea91">
+<link rel="stylesheet" href="estilo.css?v=2e82ad6a4b">
 </head>
 <body>
 <canvas id="tela" aria-label="Mundo do jogo em 3D"></canvas>
@@ -27,8 +27,11 @@
   <button id="entrar" class="forte">Começar a vida</button>
   <p class="dica pc"></p><p class="dica cel">Arraste a pessoa para girar.</p>
 </section>
-<section id="vida" aria-label="Sua vida"><p><strong id="hora"></strong> <span id="dia"></span> <span id="grana"></span></p><div id="barras"></div></section>
-<div id="tarefa" hidden></div><section id="objetivo" aria-live="polite" hidden><p><i></i><b></b></p><small></small><button id="pula">Dispensar guia</button></section><div id="marca" hidden></div>
+<section id="vida" aria-label="Sua vida"><div id="barras"></div></section>
+<div id="canto" aria-label="Dinheiro, hora e temperatura"><strong id="grana"></strong><p><span id="hora"></span><svg id="tempo" viewBox="0 0 24 24" role="img" aria-label=""></svg><span id="graus"></span></p><small id="dia"></small></div>
+<div id="mapa"><canvas aria-label="Mapa"></canvas><strong id="local"></strong></div>
+<div id="veloz" hidden><p><strong></strong><span>km/h</span></p><small>Gasolina <b></b></small></div>
+<div id="tarefa" hidden></div><section id="objetivo" aria-live="polite" hidden><p><i></i><b></b></p><small></small><button id="pula">Dispensar guia</button></section><div id="marca" hidden><b></b><svg viewBox="0 0 32 40" aria-hidden="true"><circle cx="16" cy="16" r="14.500"/><path class="seta" d="M11 33h10l-5 6z"/><path d="M12 24V8l10 4-10 4.500" /></svg></div>
 <div id="baixo"><div id="recado" role="status" hidden></div><button id="acao" hidden><kbd>E</kbd><span></span></button></div>
 <section id="lista" hidden><div class="linha"><h2></h2><button id="fechaLista" aria-label="Fechar">×</button></div><div id="itens"></div></section>
 <div id="legenda" hidden></div>
@@ -48,6 +51,6 @@
   <div class="aba" data-aba="som"><button id="som"></button><label class="faixa"><span>Volume</span><output></output><input type="range" data-k="volume"></label></div>
 </section>
 <div id="medindo" hidden>Medindo a qualidade <b></b>. Não mexa na tela.</div>
-<script src="jogo.js?v=0d5127b1f8"></script>
+<script src="jogo.js?v=886d980d1e"></script>
 </body>
 </html>
